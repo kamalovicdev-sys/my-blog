@@ -7,6 +7,7 @@ description: >-
   Bu maqola Smart Distribution'dagi har bir analitik raqam qanday hisoblanishini
   tushuntiradi. U buxgalterlar, distribyutor egalari, menejerlar va dasturchilar
   uchun yozilgan...
+cover: ../images/screenshot-from-2026-12-04-10-18-35.webp
 draft: true
 ---
 
