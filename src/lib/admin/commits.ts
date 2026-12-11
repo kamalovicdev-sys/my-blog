@@ -1,9 +1,10 @@
-// Admin panel commit xabarlari va ularning sayt build'iga ta'siri. Netlify "[skip netlify]" bor commitni build qilmaydi.
-// Saytdagi ko'rinish o'zgarsa (e'lon qilish, saytdan olish, o'chirish) build darhol boshlanadi. Saytdagi postni tahrirlash
-// esa build qilmaydi: o'zgarishlar admin paneldagi Deploy tugmasi bilan birga chiqadi (har bir deploy Netlify kreditini oladi)
-export const SKIP_BUILD = '[skip netlify]';
+// Admin panel commit xabarlari va ularning saytga ta'siri. Vercel har bir push'ni o'zi build qiladi (Hobby tarifida deploy uchun
+// kredit olinmaydi), shuning uchun saqlangan o'zgarish bir-ikki daqiqada saytga chiqadi. Deploy tugmasi build yiqilganda kerak bo'ladi
 
-// Netlify build odatda 1-2 daqiqada tugaydi. Shundan yangi build hali ketyapti deb hisoblanadi (server ham, Deploy tugmasi ham)
+// Netlify davridagi commitlarda qolgan belgi: ro'yxatda ko'rsatilmaydi
+const LEGACY_SKIP_BUILD = '[skip netlify]';
+
+// Vercel build odatda 1-2 daqiqada tugaydi. Shundan yangi build hali ketyapti deb hisoblanadi (server ham, Deploy tugmasi ham)
 export const BUILD_WINDOW_MS = 10 * 60 * 1000;
 
 // Post saytda ko'rinadimi: e'lon qilingan va sanasi kelgan (src/lib/posts.ts bilan bir xil qoida)
@@ -19,32 +20,32 @@ export function saveCommitMessage({ title, isNew, wasDraft, wasDate, draft, date
   if (!wasLive && nowLive) return `Publish post: ${title}`;
   // Kelajak sana qo'yilsa post o'sha kungacha saytdan yo'qoladi
   if (wasLive && !nowLive) return `${draft ? 'Unpublish' : 'Reschedule'} post: ${title}`;
-  if (wasLive) return `Update post: ${title} ${SKIP_BUILD}`;
+  if (wasLive) return `Update post: ${title}`;
   // Saytda yo'q va hozircha bo'lmaydi: qoralama yoki rejalashtirilgan post (u o'z kuni publish-scheduled.yml bilan chiqadi)
-  return `${isNew ? 'Add' : 'Update'} ${draft ? 'draft' : 'scheduled post'}: ${title} ${SKIP_BUILD}`;
+  return `${isNew ? 'Add' : 'Update'} ${draft ? 'draft' : 'scheduled post'}: ${title}`;
 }
 
 export function deleteCommitMessage({ title, wasDraft, wasDate, today }: Pick<SavedPost, 'title' | 'wasDraft' | 'wasDate' | 'today'>) {
   if (isLive(wasDraft, wasDate, today)) return `Delete post: ${title}`;
-  return `Delete ${wasDraft ? 'draft' : 'scheduled post'}: ${title} ${SKIP_BUILD}`;
+  return `Delete ${wasDraft ? 'draft' : 'scheduled post'}: ${title}`;
 }
 
 // Rasm o'zi saytni o'zgartirmaydi: u post bilan birga saqlanganda saytga chiqadi
 export function imageCommitMessage(fileName: string) {
-  return `Add image: ${fileName} ${SKIP_BUILD}`;
-}
-
-// Saytdagi versiyadan keyingi commit saytni o'zgartiradimi.
-// "build": Netlify uni push bilan o'zi build qiladi, "deferred": Deploy tugmasini kutadi, null: saytga ta'sir qilmaydi
-export function commitEffect(message: string): 'build' | 'deferred' | null {
-  const subject = message.split('\n')[0];
-  if (!subject.includes(SKIP_BUILD)) return 'build';
-  return subject.startsWith('Update post: ') ? 'deferred' : null;
+  return `Add image: ${fileName}`;
 }
 
 // Ro'yxatda ko'rsatiladigan nom: "Update post: Sarlavha [skip netlify]" → "Update post: Sarlavha"
 export function commitLabel(message: string) {
-  return message.split('\n')[0].replace(SKIP_BUILD, '').trim();
+  return message.split('\n')[0].replace(LEGACY_SKIP_BUILD, '').trim();
+}
+
+// Saytda ko'rinmaydigan o'zgarishlar: qoralama, rejalashtirilgan post va rasm
+const OFF_SITE = /^(?:(?:Add|Update|Delete) (?:draft|scheduled post)|Add image): /;
+
+// Commit saytni o'zgartiradimi. Admin paneldan tashqaridagi commitlar (kod o'zgarishi) ham saytni o'zgartiradi deb olinadi
+export function changesSite(message: string) {
+  return !OFF_SITE.test(commitLabel(message));
 }
 
 type Commit = { sha: string; message: string; date: string };
@@ -60,9 +61,9 @@ export type DeploySummary = {
   changes: DeployChange[];
   // Saytdagi versiya o'qilgan commitlar ichida topilmadi: o'zgarishlar ko'rsatilganidan ko'p
   more: boolean;
-  // Push bilan boshlangan build hozir ketyapti (commit vaqti): u shu commitgacha bo'lgan hamma narsani chiqaradi
+  // Push bilan boshlangan build hozir ketyapti (eng oxirgi commit vaqti): u hamma o'zgarishni saytga chiqaradi
   buildingSince: string | null;
-  // Build'dan keyin ham saytga chiqmay qoladigan o'zgarish bor: Deploy tugmasi kerak
+  // O'zgarishlar build'siz qoldi (build yiqilgan yoki boshlanmagan): Deploy tugmasi kerak
   needsDeploy: boolean;
 };
 
@@ -86,12 +87,11 @@ export function summarizeDeploy(commits: Commit[], deployed: string | null, now:
   const index = commits.findIndex((commit) => commit.sha === deployed);
   // Saytdagi versiyadan keyingi commitlar, eskisi oldin
   const newer = (index === -1 ? commits : commits.slice(0, index)).toReversed();
-  const pending = newer.map((commit) => ({ ...commit, effect: commitEffect(commit.message) })).filter((commit) => commit.effect !== null);
+  const pending = newer.filter((commit) => changesSite(commit.message));
 
-  // Netlify push qilingan commitni o'zi build qiladi: yaqinda bo'lgan bo'lsa, u va undan oldingilar hozir saytga chiqyapti
-  const lastBuild = pending.findLast((commit) => commit.effect === 'build');
-  const building = lastBuild && now - new Date(lastBuild.date).getTime() < BUILD_WINDOW_MS ? lastBuild : null;
-  const waiting = building ? pending.slice(pending.indexOf(building) + 1) : pending;
+  // Vercel har bir push'ni build qiladi: eng oxirgi commit yaqinda bo'lsa, uning build'i hamma o'zgarishni saytga chiqaryapti
+  const latest = newer.at(-1);
+  const building = latest && now - new Date(latest.date).getTime() < BUILD_WINDOW_MS ? latest : null;
 
   return {
     known: true,
@@ -99,6 +99,6 @@ export function summarizeDeploy(commits: Commit[], deployed: string | null, now:
     changes: group(pending.map((commit) => commitLabel(commit.message))),
     more: index === -1,
     buildingSince: building?.date ?? null,
-    needsDeploy: waiting.length > 0 || index === -1,
+    needsDeploy: !building && (pending.length > 0 || index === -1),
   };
 }

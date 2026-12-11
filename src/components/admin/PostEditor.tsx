@@ -470,8 +470,7 @@ export default function PostEditor({ fileName, sha, slug: initialSlug, initial, 
       } else if (wasScheduled) {
         setNotice({ kind: "success", text: "Published. The post will be live in about a minute.", link: { href: `/posts/${result.slug}`, label: "View post ↗" } });
       } else if (wasPublished) {
-        // Saytdagi postni tahrirlash build qilmaydi: bir nechta o'zgarish Posts sahifasidagi Deploy bilan birga chiqadi
-        setNotice({ kind: "success", text: "Saved. The site still shows the old version: click Deploy on the Posts page when you are done editing." });
+        setNotice({ kind: "success", text: "Updated. The site will refresh in about a minute.", link: { href: `/posts/${result.slug}`, label: "View post ↗" } });
       }
       return true;
     } catch (error) {
@@ -604,9 +603,7 @@ export default function PostEditor({ fileName, sha, slug: initialSlug, initial, 
               disabled={busy !== null}
               title={
                 isPublished
-                  ? isScheduled
-                    ? "Save changes to the scheduled post (Ctrl+S)"
-                    : "Save changes. They go live when you click Deploy on the Posts page (Ctrl+S)"
+                  ? `Save changes to the ${isScheduled ? "scheduled" : "live"} post (Ctrl+S)`
                   : willSchedule
                     ? "Publish automatically on the chosen date"
                     : undefined

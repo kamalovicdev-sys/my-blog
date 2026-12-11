@@ -7,7 +7,7 @@ export const SITE_URL = 'https://blog.kamalovic.uz';
 // RSS lentasi: brauzerlar va RSS o'quvchilar uni har bir sahifadagi <link rel="alternate"> orqali topadi
 export const RSS_FEED = { 'application/rss+xml': '/rss.xml' };
 
-// Sahifaning asl (canonical) manzili: bitta sahifa bir nechta manzilda ochilishi mumkin (netlify.app, deploy
+// Sahifaning asl (canonical) manzili: bitta sahifa bir nechta manzilda ochilishi mumkin (vercel.app, deploy
 // preview'lar, ?so'rov qo'shilgan havolalar), bu teg Google'ga qaysi manzilni indekslashni aytadi. Next.js metadata'ni
 // sayoz birlashtiradi: sahifadagi `alternates` layout'dagisini to'liq almashtiradi, shuning uchun RSS ham shu yerda beriladi
 export function pageAlternates(path: string) {

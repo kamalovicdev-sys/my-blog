@@ -5,8 +5,8 @@ import { authorizeRequest } from '@/lib/admin/session';
 import { IMAGE_CONTENT_TYPES } from '@/lib/images';
 import { slugify } from '@/lib/slug';
 
-// Netlify funksiyasiga keladigan so'rov 6 MB'dan oshmasligi kerak (base64 hajmni ~33% oshiradi)
-const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+// Vercel funksiyasiga keladigan so'rov 4.5 MB'dan oshmasligi kerak (base64 hajmni ~33% oshiradi: 3 MB → ~4 MB)
+const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const IMAGES_DIRECTORY = 'content/images';
 
 export async function POST(request: Request) {
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
 
   const bytes = Buffer.from(String(data), 'base64');
   if (bytes.length === 0) return Response.json({ error: 'Image is empty' }, { status: 400 });
-  if (bytes.length > MAX_IMAGE_BYTES) return Response.json({ error: 'Image is larger than 4 MB' }, { status: 413 });
+  if (bytes.length > MAX_IMAGE_BYTES) return Response.json({ error: 'Image is larger than 3 MB' }, { status: 413 });
 
   try {
     // Bir xil nomli rasm bor bo'lsa, oxiriga raqam qo'shamiz: rasm.webp → rasm-1.webp

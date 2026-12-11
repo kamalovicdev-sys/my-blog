@@ -10,7 +10,7 @@ import { getAdminSession, getMissingEnv } from "@/lib/admin/session";
 // /admin/callback xatolarni shu kodlar bilan qaytaradi
 const SIGN_IN_ERRORS: Record<string, string> = {
   state: "The sign-in link expired or was opened in another tab. Please try again.",
-  credentials: "GitHub rejected the app credentials. Check GITHUB_APP_CLIENT_ID and GITHUB_APP_CLIENT_SECRET in Netlify, then redeploy.",
+  credentials: "GitHub rejected the app credentials. Check GITHUB_APP_CLIENT_ID and GITHUB_APP_CLIENT_SECRET in Vercel, then redeploy.",
   redirect: "The callback URL is not registered in the GitHub App. Add https://blog.kamalovic.uz/admin/callback to its callback URLs.",
   code: "The GitHub sign-in code expired. Please try again.",
   account: "This GitHub account is not allowed to use the admin panel.",
@@ -65,7 +65,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
           <TriangleAlert className="size-5 text-amber-400" />
           Admin panel is not configured
         </h1>
-        <p className="mt-2 text-sm text-gray-400">Set these environment variables (Netlify → Site configuration → Environment variables, or .env.local) and redeploy:</p>
+        <p className="mt-2 text-sm text-gray-400">Set these environment variables (Vercel → Settings → Environment Variables, or .env.local) and redeploy:</p>
         <ul className="mt-4 space-y-1 rounded-lg bg-background p-3 font-mono text-sm text-amber-300">
           {missingEnv.map((name) => <li key={name}>{name}</li>)}
         </ul>

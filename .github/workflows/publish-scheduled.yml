@@ -1,9 +1,9 @@
 # Kelajak sanali postlarni o'sha kuni saytga chiqaradi (scripts/publish-scheduled.mjs).
 #
 # Bir martalik sozlash:
-#   1. Netlify → Site configuration → Build & deploy → Continuous deployment → Build hooks → Add build hook (branch: master)
+#   1. Vercel → loyiha → Settings → Git → Deploy Hooks → nom bering, branch: master → Create Hook
 #   2. Hosil bo'lgan URL'ni GitHub → Settings → Secrets and variables → Actions → New repository secret'ga
-#      NETLIFY_BUILD_HOOK nomi bilan qo'shing
+#      DEPLOY_HOOK_URL nomi bilan qo'shing
 name: Publish scheduled posts
 
 on:
@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Start a Netlify build even if no post is due (to test the build hook)"
+        description: "Start a Vercel deploy even if no post is due (to test the build hook)"
         type: boolean
         default: false
 
@@ -40,6 +40,6 @@ jobs:
           node-version: 24
       - name: Publish posts whose date has come
         env:
-          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
         # src/lib'dagi .ts fayllar import qilinadi: Node "type": "module" yo'qligi haqida ogohlantirmasin
         run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/publish-scheduled.mjs ${{ inputs.force && '--force' || '' }}

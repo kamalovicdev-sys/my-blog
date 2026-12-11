@@ -13,7 +13,7 @@ export type AdminSession = {
 const SESSION_MAX_AGE = 8 * 60 * 60;
 const MIN_SECRET_LENGTH = 32;
 
-// Netlify'da (va lokalda .env.local'da) berilishi kerak bo'lgan o'zgaruvchilar
+// Vercel'da (va lokalda .env.local'da) berilishi kerak bo'lgan o'zgaruvchilar
 export function getMissingEnv() {
   const missing: string[] = [];
   if (!process.env.GITHUB_APP_CLIENT_ID) missing.push('GITHUB_APP_CLIENT_ID');

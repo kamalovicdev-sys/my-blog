@@ -1,6 +1,6 @@
 // Rejalashtirilgan postlarni o'sha kuni saytga chiqaradi.
 // Sayt build paytida sanasi hali kelmagan postlarni o'tkazib yuboradi (src/lib/posts.ts). Bu skript sanasi kelgan, lekin saytda
-// hali ochilmayotgan post topsa, Netlify build hook'ni chaqiradi va sayt qayta build qilinadi.
+// hali ochilmayotgan post topsa, Vercel Deploy Hook'ni chaqiradi va sayt qayta build qilinadi.
 // Har kuni .github/workflows/publish-scheduled.yml ishga tushiradi. Qo'lda tekshirish (build qilmaydi):
 //   node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/publish-scheduled.mjs --dry-run [--today=2026-11-10]
 import fs from 'node:fs';
@@ -90,20 +90,19 @@ if (missing.length === 0 && !force) {
 
 const reason = missing.length > 0 ? `Publish scheduled: ${missing.map((post) => post.title).join(', ')}` : 'Publish scheduled posts (manual run)';
 if (dryRun) {
-  log(`Dry run: would trigger a Netlify build ("${reason}")`);
+  log(`Dry run: would trigger a Vercel deploy ("${reason}")`);
   process.exit(0);
 }
 
-const hook = process.env.NETLIFY_BUILD_HOOK;
+const hook = process.env.DEPLOY_HOOK_URL;
 if (!hook) {
-  log('NETLIFY_BUILD_HOOK is not set. Add the Netlify build hook URL as a repository secret (see .github/workflows/publish-scheduled.yml).');
+  log('DEPLOY_HOOK_URL is not set. Add the Vercel deploy hook URL as a repository secret (see .github/workflows/publish-scheduled.yml).');
   process.exit(1);
 }
 
-// trigger_title Netlify'dagi deploy ro'yxatida ko'rinadi
-const response = await fetch(`${hook}${hook.includes('?') ? '&' : '?'}trigger_title=${encodeURIComponent(reason.slice(0, 200))}`, { method: 'POST' });
+const response = await fetch(hook, { method: 'POST' });
 if (!response.ok) {
-  log(`Netlify build hook failed: HTTP ${response.status} ${await response.text()}`);
+  log(`Vercel deploy hook failed: HTTP ${response.status} ${await response.text()}`);
   process.exit(1);
 }
-log(`Netlify build started: ${reason}`);
+log(`Vercel deploy started: ${reason}`);

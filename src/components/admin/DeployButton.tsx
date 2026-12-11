@@ -40,9 +40,9 @@ async function fetchStatus(): Promise<DeployStatus> {
 
 function stateOf(status: DeployStatus, triggered: Triggered | null, clock: number): State {
   if (status.known && status.changes.length === 0) return "live";
-  if (!status.configured) return "setup";
   const ownBuild = triggered !== null && clock - triggered.at < BUILD_WINDOW_MS && triggered.head === status.head;
   if (ownBuild || (status.buildingSince && !status.needsDeploy)) return "deploying";
+  if (!status.configured) return "setup";
   return "pending";
 }
 
@@ -210,13 +210,12 @@ export default function DeployButton() {
                 <p className="mt-3 text-gray-400">The site usually updates within a couple of minutes. This button turns into “Live” when it is done.</p>
               ) : state === "setup" ? (
                 <p className="mt-3 text-gray-400">
-                  To deploy from here, add <code className="text-gray-200">NETLIFY_BUILD_HOOK</code> in Netlify → Site configuration → Environment variables. Use the build hook URL
-                  from Build &amp; deploy → Build hooks, then deploy the site once.
+                  To deploy from here, add <code className="text-gray-200">DEPLOY_HOOK_URL</code> in Vercel → Settings → Environment Variables. Use the hook URL
+                  from Settings → Git → Deploy Hooks, then redeploy the site once.
                 </p>
               ) : (
                 <>
-                  {status?.buildingSince && <p className="mt-3 text-gray-400">A deploy for an earlier change is running, but it does not include the latest edits.</p>}
-                  <p className="mt-3 text-xs text-gray-500">Takes about a minute. Each deploy uses 15 of the 300 monthly credits on the Netlify free plan (about 20 deploys a month).</p>
+                  <p className="mt-3 text-xs text-gray-500">Saved changes normally go live on their own within a couple of minutes. If they did not (for example, the build failed), Deploy rebuilds the site from GitHub.</p>
                   {deployError && <p className="mt-3 text-red-300">{deployError}</p>}
                   <div className="mt-4 flex justify-end gap-2">
                     <button onClick={() => setOpen(false)} disabled={busy} className="rounded-lg px-3 py-1.5 font-semibold text-gray-400 hover:bg-white/5 hover:text-white disabled:opacity-50 transition">
