@@ -1,9 +1,12 @@
 ---
 title: Birlamchi tamoyillar asosida fikrlash
-date: '2026-12-11'
+date: '2026-12-05'
 description: >-
   Birlamchi tamoyillar asosida fikrlashni birlamchi tamoyillardan boshlab
   o‘rganamiz.
+tags:
+  - Critical Thinking
+  - psychology
 draft: false
 ---
 
