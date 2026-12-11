@@ -2,8 +2,14 @@
 title: >-
   Sun’iy intellekt asrlar davom etgan matematika va fan tadqiqotlarini bir necha
   kunga sig‘dirib yubormoqda — Singulyarlik yetib keldimi?
-date: '2026-12-11'
-draft: true
+date: '2026-12-12'
+tags:
+  - ai
+  - algorithm
+  - future
+  - Evolution
+  - math
+draft: false
 ---
 
 ![suniy-intellekt-asrlar-davom-etgan-matematika-va-fan-tadqiqotlarini-bir-necha-kunga-sigdirib-yubormoqda-singulyarlik-yetib-keldimi](../images/suniy-intellekt-asrlar-davom-etgan-matematika-va-fan-tadqiqotlarini-bir-necha-kunga-sigdirib-yubormoqda-singulyarlik-yetib-keldimi.webp)
