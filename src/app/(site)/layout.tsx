@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { CLOUDFLARE_ANALYTICS_TOKEN } from "@/lib/site";
@@ -15,6 +16,8 @@ export default function SiteLayout({
       {/* Kenglikni har bir sahifa o'zi belgilaydi: bosh sahifa keng, post sahifasi tor */}
       <main>{children}</main>
       <SiteFooter />
+      {/* Vercel Web Analytics: skript /_vercel/insights orqali shu domendan keladi, faqat Vercel'da ishlaydi */}
+      <Analytics />
       {CLOUDFLARE_ANALYTICS_TOKEN && (
         <Script
           src="https://static.cloudflareinsights.com/beacon.min.js"
