@@ -3,9 +3,9 @@ title: 'Vaqtning oxirigacha sayohat: koinotni nima kutyapti?'
 date: '2026-12-15'
 description: >-
   Agar qochish yo'li bo'lmasa, hayot koinot bilan bir taqdirni baham ko'radi.
-  **Entropiya**, ya'ni tartibsizlik o'zining eng yuqori darajasiga yetadi. Hech
-  narsa o'zgarmaydigan joyda "oldin" va "keyin"ni ajratib bo'lmaydi. **Vaqt
-  ma'nosini yo'qotadi.**
+  Entropiya, ya'ni tartibsizlik o'zining eng yuqori darajasiga yetadi. Hech
+  narsa o'zgarmaydigan joyda "oldin" va "keyin"ni ajratib bo'lmaydi. Vaqt
+  ma'nosini yo'qotadi...
 tags:
   - future
   - life
