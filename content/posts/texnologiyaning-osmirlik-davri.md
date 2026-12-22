@@ -1,6 +1,6 @@
 ---
 title: Texnologiyaning o‘smirlik davri
-date: '2026-12-25'
+date: '2026-12-23'
 description: Qudratli sun’iy intellekt xavflariga yuzma-yuz kelish va ularni yengib o‘tish
 tags:
   - ai
