@@ -1,6 +1,6 @@
 ---
 title: Mehribon mashinalar
-date: '2026-12-24'
+date: '2026-12-22'
 description: Sun’iy intellekt dunyoni qanday qilib yaxshi tomonga o‘zgartirishi mumkin ?
 tags:
   - ai
