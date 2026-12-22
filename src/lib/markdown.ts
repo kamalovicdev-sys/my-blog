@@ -10,6 +10,7 @@ import { toString } from 'mdast-util-to-string';
 import { SKIP, visit } from 'unist-util-visit';
 import type { Heading, Paragraph, Root } from 'mdast';
 import type { Root as HtmlRoot } from 'hast';
+import { remarkPlainDollars } from './dollar-sign';
 import { resolveImageUrl } from './images';
 import { slugify } from './slug';
 
@@ -19,7 +20,7 @@ const WORDS_PER_MINUTE = 200;
 export type TocItem = { id: string; text: string; depth: number };
 
 function parseMarkdown(markdown: string) {
-  return remark().use(remarkGfm).use(remarkMath).parse(markdown);
+  return remark().use(remarkGfm).use(remarkMath).use(remarkPlainDollars).parse(markdown);
 }
 
 // Matndagi oddiy paragraflardan (sarlavha, rasm va HTML teglarsiz) qisqa tavsif yasash
@@ -119,6 +120,7 @@ export async function renderMarkdown(markdown: string) {
   const file = await remark()
     .use(remarkGfm)
     .use(remarkMath)
+    .use(remarkPlainDollars)
     .use(remarkShiftHeadings)
     .use(remarkHeadingIds, toc)
     .use(remarkLocalImages)
