@@ -28,10 +28,10 @@ type Props = {
   onClose: () => void;
 };
 
-const INPUT_CLASS = "w-full rounded-lg border border-gray-700 bg-background px-3 py-2 text-sm outline-none focus:border-gray-400 transition";
+export const INPUT_CLASS = "w-full rounded-lg border border-gray-700 bg-background px-3 py-2 text-sm outline-none focus:border-gray-400 transition";
 const SMALL_BUTTON = "flex items-center gap-1.5 rounded-lg border border-gray-700 px-2.5 py-1.5 text-xs font-semibold text-gray-300 hover:border-gray-400 hover:text-white transition";
 
-function Field({ label, hint, children }: { label: string; hint?: React.ReactNode; children: React.ReactNode }) {
+export function Field({ label, hint, children }: { label: string; hint?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div>
       <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-gray-400">{label}</p>

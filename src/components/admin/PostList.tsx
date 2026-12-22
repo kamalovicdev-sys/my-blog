@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CircleAlert, ExternalLink, FileText, Inbox, Plus, Search, X } from "lucide-react";
+import { CircleAlert, ExternalLink, FileText, Inbox, Plus, Search, Tags, X } from "lucide-react";
 import type { AdminPostRow } from "@/lib/admin/posts";
 import { formatDate } from "@/lib/date";
 
@@ -111,7 +111,13 @@ export default function PostList({ posts }: { posts: AdminPostRow[] }) {
 
   return (
     <section>
-      <h1 className="text-2xl font-extrabold sm:text-3xl">Posts</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-2xl font-extrabold sm:text-3xl">Posts</h1>
+        <Link href="/admin/topics" className="flex items-center gap-1.5 rounded-lg border border-gray-700 px-3 py-1.5 text-sm font-semibold text-gray-300 hover:border-gray-400 hover:text-white transition">
+          <Tags className="size-4" />
+          Topics
+        </Link>
+      </div>
 
       <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div role="tablist" className="flex gap-1 overflow-x-auto rounded-xl bg-surface p-1 text-sm [scrollbar-width:none]">

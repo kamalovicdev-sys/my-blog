@@ -7,7 +7,7 @@ import { pageAlternates } from "@/lib/site";
 
 type Props = { params: Promise<{ topic: string }> };
 
-// Mavzular src/lib/topics.ts'da, sahifalar build paytida yasaladi
+// Mavzular content/topics.json'da, sahifalar build paytida yasaladi
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -16,14 +16,19 @@ export function generateStaticParams() {
     .map((topic) => ({ topic: topic.slug }));
 }
 
+// Kirillcha manzil %D0%B8… ko'rinishida keladi
+async function findTopic(params: Props["params"]) {
+  return getTopic(decodeURIComponent((await params).topic));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const topic = getTopic((await params).topic);
+  const topic = await findTopic(params);
   if (!topic) return {};
   return { title: topic.name, description: topic.description, alternates: pageAlternates(`/topics/${topic.slug}`) };
 }
 
 export default async function TopicPage({ params }: Props) {
-  const topic = getTopic((await params).topic);
+  const topic = await findTopic(params);
   const posts = topic ? getPostsByTopic(topic.slug) : [];
   if (!topic || posts.length === 0) notFound();
 

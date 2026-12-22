@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "technology",
+    "name": "Technology",
+    "description": "Systems, databases and AI.",
+    "tags": [
+      "System Design",
+      "Data",
+      "algorithm",
+      "python",
+      "database",
+      "sql",
+      "noSql",
+      "ai"
+    ]
+  },
+  {
+    "slug": "relationships",
+    "name": "Relationships",
+    "description": "Relationships, marriage and family.",
+    "tags": [
+      "munosabatlar",
+      "oila",
+      "psychology"
+    ]
+  },
+  {
+    "slug": "mind-and-habits",
+    "name": "Mind & habits",
+    "description": "Procrastination, discipline and goals.",
+    "tags": [
+      "procrastination",
+      "discipline",
+      "maqsad"
+    ]
+  },
+  {
+    "slug": "space-and-science",
+    "name": "Space & science",
+    "description": "The universe and the search for life.",
+    "tags": [
+      "Fermi Paradox",
+      "galaxy",
+      "alien"
+    ]
+  }
+]
