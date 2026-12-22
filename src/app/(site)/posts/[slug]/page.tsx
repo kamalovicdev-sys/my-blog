@@ -84,7 +84,8 @@ export default async function Post({ params }: Props) {
         <div className="mx-auto grid max-w-[1240px] gap-x-20 overflow-x-clip px-4 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[200px_minmax(0,640px)] lg:justify-center xl:grid-cols-[184px_minmax(0,640px)_minmax(0,1fr)] xl:gap-x-14 min-[87.5rem]:max-w-[1336px] min-[87.5rem]:grid-cols-[200px_minmax(0,640px)_minmax(0,1fr)] min-[87.5rem]:gap-x-24">
           {showToc && (
             <aside className="max-lg:hidden">
-              <nav aria-label="Contents" className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto border-t-[3px] border-violet pt-2.5">
+              {/* overflow-x-hidden: strelka aylanayotganda chetga chiqib, gorizontal scroll ko'rsatmasin */}
+              <nav aria-label="Contents" className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-x-hidden overflow-y-auto border-t-[3px] border-violet pt-2.5">
                 <details open className="group">
                   <summary className="flex cursor-pointer list-none items-center justify-between font-headline text-xl font-extrabold transition hover:text-violet [&::-webkit-details-marker]:hidden">
                     Contents
