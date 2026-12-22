@@ -1,6 +1,6 @@
 ---
 title: Kvant kompyuterlar nima va hayotimizni qanday o‘zgartira oladi?
-date: '2026-12-22'
+date: '2026-12-20'
 description: >-
   Telefoningizdan tortib eng katta serverlargacha hamma kompyuter bitta tilda
   gaplashadi: **0 va 1**. Kvant kompyuter esa boshqa qoidalar bilan o‘ynaydi.
