@@ -81,7 +81,7 @@ export default async function Post({ params }: Props) {
 
         {/* Keng ekranda: chapda mundarija, o'rtada matn, o'ngda ro'yxat. Torroq ekranda ro'yxat matnning ostiga tushadi.
             overflow-x-clip: tik yozuvning chetlari telefonda sahifani kengaytirib yubormasin */}
-        <div className="mx-auto grid max-w-[1240px] gap-x-12 overflow-x-clip px-4 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[200px_minmax(0,640px)] lg:justify-center xl:grid-cols-[200px_minmax(0,640px)_minmax(0,1fr)]">
+        <div className="mx-auto grid max-w-[1240px] gap-x-20 overflow-x-clip px-4 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[200px_minmax(0,640px)] lg:justify-center xl:grid-cols-[184px_minmax(0,640px)_minmax(0,1fr)] xl:gap-x-14 min-[87.5rem]:max-w-[1336px] min-[87.5rem]:grid-cols-[200px_minmax(0,640px)_minmax(0,1fr)] min-[87.5rem]:gap-x-24">
           {showToc && (
             <aside className="max-lg:hidden">
               <nav aria-label="Contents" className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto border-t-[3px] border-violet pt-2.5">
@@ -114,7 +114,8 @@ export default async function Post({ params }: Props) {
           </div>
 
           <aside className="mx-auto mt-16 w-full max-w-[640px] lg:col-start-2 xl:col-start-3 xl:row-start-1 xl:mt-0">
-            <div className="xl:sticky xl:top-8">
+            {/* Ekran balandligining o'rtasida turadi: 16rem ro'yxat balandligining yarmi */}
+            <div className="xl:sticky xl:top-[max(2rem,calc(50vh-16rem))]">
               <RankedPosts {...ranked} />
             </div>
           </aside>
