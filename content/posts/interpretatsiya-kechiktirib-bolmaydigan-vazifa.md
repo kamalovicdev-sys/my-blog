@@ -1,6 +1,6 @@
 ---
 title: Interpretatsiya — kechiktirib bo‘lmaydigan vazifa
-date: '2026-12-23'
+date: '2026-12-25'
 tags:
   - ai
   - future
@@ -10,7 +10,7 @@ tags:
   - psychology
   - Philosophy
 cover: ../images/two-b8.webp
-draft: true
+draft: false
 ---
 
 *2025-yil aprel*
