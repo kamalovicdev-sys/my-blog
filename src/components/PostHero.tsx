@@ -50,7 +50,7 @@ export default function PostHero({ post, deck, imageUrl }: { post: PostMeta; dec
         {imageUrl && (
           // Rasm matnda takrorlanmaydi, shuning uchun bu yerda kesilmasdan, to'liq ko'rsatiladi
           <div className="relative aspect-video lg:order-first lg:self-center">
-            <StoryImage url={imageUrl} sizes="(min-width: 1024px) 640px, 100vw" eager className="object-contain" />
+            <StoryImage url={imageUrl} sizes="(min-width: 1024px) 640px, 100vw" eager />
           </div>
         )}
       </div>

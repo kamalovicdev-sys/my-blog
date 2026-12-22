@@ -7,8 +7,9 @@ import { AUTHOR_NAME } from "@/lib/site";
 
 // Bosh sahifa va "Read next" uchun maqola ko'rinishlari (The Verge uslubi)
 
+// Rasm kesilmaydi: ko'p muqovalarda yozuv bor. Ramkalar 16:9, boshqa nisbatdagi rasm yonida fon ko'rinadi.
 // Tashqi saytlardagi rasmlar next.config'da ruxsat etilmagan, ular o'zgarishsiz ko'rsatiladi
-export function StoryImage({ url, sizes, eager = false, className = "object-cover" }: { url: string; sizes: string; eager?: boolean; className?: string }) {
+export function StoryImage({ url, sizes, eager = false }: { url: string; sizes: string; eager?: boolean }) {
   return (
     <Image
       src={url}
@@ -18,7 +19,7 @@ export function StoryImage({ url, sizes, eager = false, className = "object-cove
       unoptimized={!url.startsWith("/")}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
-      className={className}
+      className="object-contain"
     />
   );
 }
@@ -61,7 +62,7 @@ function LeadStory({ post, wide }: { post: PostMeta; wide: boolean }) {
   return (
     <article className={`flex flex-col gap-4 ${wide ? "sm:flex-row sm:gap-6" : ""}`}>
       {post.imageUrl && (
-        <Link href={`/posts/${post.slug}`} tabIndex={-1} aria-hidden="true" className={`relative block aspect-[4/3] overflow-hidden bg-surface ${wide ? "sm:w-1/2 sm:shrink-0" : ""}`}>
+        <Link href={`/posts/${post.slug}`} tabIndex={-1} aria-hidden="true" className={`relative block aspect-video overflow-hidden bg-surface ${wide ? "sm:w-1/2 sm:shrink-0 sm:self-start" : ""}`}>
           <StoryImage url={post.imageUrl} sizes="(min-width: 1024px) 380px, 100vw" />
         </Link>
       )}
@@ -77,23 +78,23 @@ function LeadStory({ post, wide }: { post: PostMeta; wide: boolean }) {
   );
 }
 
-// Matn chapda, kichik rasm o'ngda: bo'limning qolgan maqolalari va o'ngdagi lenta
+// Sarlavha butun kenglikda, ostida tavsif va o'ngda kichik rasm: bo'limning qolgan maqolalari va o'ngdagi lenta
 export function SideStory({ post }: { post: PostMeta }) {
   return (
-    <article className="flex gap-4 border-b border-line py-5">
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <SeriesFlag post={post} />
-        <h3 className="font-headline text-lg font-extrabold leading-[1.15]">
-          <Link href={`/posts/${post.slug}`} className="decoration-2 underline-offset-4 hover:underline">{post.title}</Link>
-        </h3>
-        <p className="line-clamp-3 font-serif text-base leading-[1.35] text-prose">{post.description}</p>
-        <StoryMeta post={post} />
+    <article className="flex flex-col gap-2.5 border-b border-line py-5">
+      <SeriesFlag post={post} />
+      <h3 className="font-headline text-lg font-extrabold leading-[1.15]">
+        <Link href={`/posts/${post.slug}`} className="decoration-2 underline-offset-4 hover:underline">{post.title}</Link>
+      </h3>
+      <div className="flex gap-4">
+        <p className="line-clamp-4 min-w-0 flex-1 self-start font-serif text-base leading-[1.35] text-prose">{post.description}</p>
+        {post.imageUrl && (
+          <Link href={`/posts/${post.slug}`} tabIndex={-1} aria-hidden="true" className="relative aspect-video w-40 shrink-0 self-start overflow-hidden bg-surface">
+            <StoryImage url={post.imageUrl} sizes="160px" />
+          </Link>
+        )}
       </div>
-      {post.imageUrl && (
-        <Link href={`/posts/${post.slug}`} tabIndex={-1} aria-hidden="true" className="relative size-[75px] shrink-0 overflow-hidden bg-surface">
-          <StoryImage url={post.imageUrl} sizes="75px" />
-        </Link>
-      )}
+      <StoryMeta post={post} />
     </article>
   );
 }

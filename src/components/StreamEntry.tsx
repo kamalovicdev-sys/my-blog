@@ -52,7 +52,7 @@ export function FeatureEntry({ post }: { post: PostMeta }) {
               fill
               sizes="(min-width: 1024px) 640px, 100vw"
               unoptimized={!isLocalImage(post.imageUrl)}
-              className="object-cover transition-opacity group-hover:opacity-90"
+              className="object-contain transition-opacity group-hover:opacity-90"
             />
           </div>
         )}
@@ -80,8 +80,8 @@ export function CompactEntry({ post }: { post: PostMeta }) {
         <p className="line-clamp-3 font-serif text-[17px] leading-normal text-prose max-sm:hidden">{post.description}</p>
       </div>
       {post.imageUrl && (
-        <Link href={`/posts/${post.slug}`} tabIndex={-1} aria-hidden="true" className="relative size-[88px] shrink-0 overflow-hidden bg-surface sm:size-[120px]">
-          <Image src={post.imageUrl} alt="" fill sizes="120px" unoptimized={!isLocalImage(post.imageUrl)} className="object-cover" />
+        <Link href={`/posts/${post.slug}`} tabIndex={-1} aria-hidden="true" className="relative aspect-video w-32 shrink-0 self-start overflow-hidden bg-surface sm:w-52">
+          <Image src={post.imageUrl} alt="" fill sizes="(min-width: 640px) 208px, 128px" unoptimized={!isLocalImage(post.imageUrl)} className="object-contain" />
         </Link>
       )}
     </article>
