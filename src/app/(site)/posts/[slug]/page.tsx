@@ -21,8 +21,13 @@ export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
 }
 
+// Kirillcha manzil %D0%B0… ko'rinishida keladi
+async function readSlug(params: Props["params"]) {
+  return decodeURIComponent((await params).slug);
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const slug = await readSlug(params);
   const post = getPostMeta(slug);
   if (!post) return {};
 
@@ -47,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Post({ params }: Props) {
-  const { slug } = await params;
+  const slug = await readSlug(params);
   const postData = await getPostData(slug);
   if (!postData) notFound();
 

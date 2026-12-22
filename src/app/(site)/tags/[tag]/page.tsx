@@ -13,12 +13,14 @@ export function generateStaticParams() {
   return getAllTags().map((tag) => ({ tag: tag.slug }));
 }
 
-function findTag(slug: string) {
+// Kirillcha manzil %D0%B0… ko'rinishida keladi
+async function findTag(params: Props["params"]) {
+  const slug = decodeURIComponent((await params).tag);
   return getAllTags().find((tag) => tag.slug === slug) ?? null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const tag = findTag((await params).tag);
+  const tag = await findTag(params);
   if (!tag) return {};
 
   return {
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function TagPage({ params }: Props) {
-  const tag = findTag((await params).tag);
+  const tag = await findTag(params);
   if (!tag) notFound();
 
   return (
