@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ChevronDown } from "lucide-react";
 import { getAllPostSlugs, getLongReads, getPostData, getPostMeta, getRelatedPosts, getSeriesPosts, type PostMeta } from "@/lib/posts";
 import { getPopularSlugs } from "@/lib/popular";
 import { pageAlternates, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -84,8 +85,15 @@ export default async function Post({ params }: Props) {
           {showToc && (
             <aside className="max-lg:hidden">
               <nav aria-label="Contents" className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto border-t-[3px] border-violet pt-2.5">
-                <p className="mb-4 font-headline text-xl font-extrabold">Contents</p>
-                <TableOfContents items={postData.toc} />
+                <details open className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between font-headline text-xl font-extrabold transition hover:text-violet [&::-webkit-details-marker]:hidden">
+                    Contents
+                    <ChevronDown aria-hidden="true" className="size-5 text-muted transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="mt-4">
+                    <TableOfContents items={postData.toc} />
+                  </div>
+                </details>
               </nav>
             </aside>
           )}
