@@ -1,6 +1,10 @@
 ---
 title: Interpretatsiya — kechiktirib bo‘lmaydigan vazifa
 date: '2026-12-25'
+description: >-
+  Sun’iy intellekt  sohasida ishlayotganimga o‘n yil bo‘ldi. Shu davrda u
+  kichkina akademik yo‘nalishdan, aytish mumkinki, dunyodagi eng muhim iqtisodiy
+  va geosiyosiy masalaga aylandi...
 tags:
   - ai
   - future
