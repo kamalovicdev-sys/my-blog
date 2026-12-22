@@ -21,7 +21,7 @@ export default function PostHero({ post, deck, imageUrl }: { post: PostMeta; dec
         {AUTHOR_NAME}
       </span>
 
-      <div className={`mx-auto grid max-w-[1148px] gap-8 px-4 pb-10 pt-12 sm:px-6 sm:pb-14 lg:pt-20 ${imageUrl ? "lg:grid-cols-[6fr_5fr] lg:gap-10" : ""}`}>
+      <div className={`mx-auto grid max-w-[1240px] gap-8 px-4 pb-10 pt-12 sm:px-6 sm:pb-14 lg:pt-20 ${imageUrl ? "lg:grid-cols-[6fr_5fr] lg:gap-10" : ""}`}>
         <div className="flex min-w-0 flex-col gap-4 lg:justify-center">
           <SeriesFlag post={post} />
           {post.tags.length > 0 && (
@@ -50,7 +50,7 @@ export default function PostHero({ post, deck, imageUrl }: { post: PostMeta; dec
         {imageUrl && (
           // Rasm matnda takrorlanmaydi, shuning uchun bu yerda kesilmasdan, to'liq ko'rsatiladi
           <div className="relative aspect-video lg:order-first lg:self-center">
-            <StoryImage url={imageUrl} sizes="(min-width: 1024px) 600px, 100vw" eager className="object-contain" />
+            <StoryImage url={imageUrl} sizes="(min-width: 1024px) 640px, 100vw" eager className="object-contain" />
           </div>
         )}
       </div>

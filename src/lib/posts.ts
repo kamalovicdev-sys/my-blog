@@ -226,7 +226,7 @@ export function getSeriesPosts(slug: string) {
   return getAllSeries().find((entry) => entry.slug === slug)?.posts ?? [];
 }
 
-// O'qish vaqti eng uzun postlar: mundarijasi yo'q maqola yonidagi "Long reads"
+// O'qish vaqti eng uzun postlar: o'qilish soni olinmaganda "Most popular" o'rnida chiqadi
 export function getLongReads(limit = 5) {
   return [...getSortedPostsData()].sort((a, b) => b.readingTime - a.readingTime).slice(0, limit);
 }

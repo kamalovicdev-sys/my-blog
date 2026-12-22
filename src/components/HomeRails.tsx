@@ -52,20 +52,24 @@ export function SeriesList({ series }: { series: SeriesGroup[] }) {
   );
 }
 
-// O'qish vaqti eng uzun postlar: mundarijasi yo'q maqolaning yonida
-export function LongReads({ posts }: { posts: PostMeta[] }) {
+// Maqola yonidagi raqamli ro'yxat, orqasida sarlavhaning o'zi yirik va tik yozilgan (The Verge uslubi).
+// min-h: ro'yxat qisqa bo'lsa ham tik yozuv to'liq sig'adi
+export function RankedPosts({ title, posts }: { title: string; posts: PostMeta[] }) {
   return (
-    <section aria-labelledby="long-reads-title" className="border-t-4 border-violet pt-3">
-      <h2 id="long-reads-title" className="font-headline text-[22px] font-extrabold">Long reads</h2>
-      <ol>
+    <section aria-labelledby="ranked-title" className="relative isolate min-h-[512px]">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-0 -z-10 rotate-180 select-none whitespace-nowrap font-display text-[96px] leading-none text-violet-deep [writing-mode:vertical-rl] xl:-right-5"
+      >
+        {title}
+      </span>
+      <h2 id="ranked-title" className="font-headline text-xl font-extrabold text-violet">{title}</h2>
+      <ol className="mt-1">
         {posts.map((post, index) => (
-          <li key={post.slug} className="border-b border-line last:border-0">
-            <Link href={`/posts/${post.slug}`} className="group flex gap-4 py-4">
-              <span aria-hidden="true" className="w-[30px] shrink-0 font-display text-[44px] leading-[0.9] text-violet">{index + 1}</span>
-              <span className="flex min-w-0 flex-col gap-1.5">
-                <span className="font-headline text-[17px] font-bold leading-tight underline-offset-4 group-hover:underline">{post.title}</span>
-                <span className="font-mono text-[11px] uppercase text-faint">{post.readingTime} min</span>
-              </span>
+          <li key={post.slug} className="relative py-4 not-last:after:absolute not-last:after:bottom-0 not-last:after:left-0 not-last:after:h-px not-last:after:w-3/5 not-last:after:bg-muted">
+            <Link href={`/posts/${post.slug}`} className="group flex gap-3.5">
+              <span aria-hidden="true" className="w-3 shrink-0 font-headline text-[17px] font-extrabold leading-tight text-violet">{index + 1}</span>
+              <span className="line-clamp-4 font-headline text-[17px] font-bold leading-tight decoration-2 underline-offset-4 group-hover:underline">{post.title}</span>
             </Link>
           </li>
         ))}

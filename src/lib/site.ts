@@ -45,3 +45,6 @@ export const GISCUS = {
 // Statistika: Cloudflare Web Analytics (dash.cloudflare.com → Web Analytics → Add a site → JS snippet'dagi token).
 // Bo'sh bo'lsa skript qo'shilmaydi
 export const CLOUDFLARE_ANALYTICS_TOKEN = 'f5d8569e97ce4c3190bb561a1c7f0317' as string;
+
+// "Most popular" ro'yxati shu loyihaning Vercel Web Analytics statistikasidan olinadi (kaliti: VERCEL_ANALYTICS_TOKEN)
+export const VERCEL_PROJECT = { slug: 'kamalovics-projects-31eebf3c', projectId: 'my-blog' };
