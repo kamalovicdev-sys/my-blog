@@ -47,7 +47,8 @@ export function SectionHeading({ title, description, href }: { title: string; de
       {href ? <Link href={href} className="font-extrabold decoration-2 underline-offset-4 hover:underline">{title}</Link> : <span className="font-extrabold">{title}</span>}
       {description && (
         <>
-          <span aria-hidden="true" className="mx-2 font-normal text-violet">/</span>
+          {/* Oddiy bo'sh joy: usiz nom va tavsif bitta uzun so'z bo'lib, telefonda qatorga sig'maydi */}
+          {" "}<span aria-hidden="true" className="font-normal text-violet">/</span>{" "}
           <span className="font-sans font-light text-prose">{description}</span>
         </>
       )}

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SeriesFlag, StoryImage, StoryMeta } from "@/components/Story";
 import type { PostMeta } from "@/lib/posts";
-import { AUTHOR_NAME } from "@/lib/site";
 
 // Sarlavhalar 15 dan 200 belgigacha bo'ladi: uzuni kichikroq yoziladi, aks holda rasmni butunlay yopib qo'yadi
 function headlineSize(title: string) {
@@ -10,23 +9,17 @@ function headlineSize(title: string) {
   return "text-[clamp(38px,8.8cqw,68px)] leading-[1.02]";
 }
 
-// Blogning ochilishi: tik yozilgan blog nomi rasmning chetiga tushib turadi, sarlavha esa rasmning pastki qismi ustiga chiqadi.
+// Blogning ochilishi: butun kenglikdagi rasm, sarlavha uning pastki qismi ustiga chiqadi.
 // O'lchamlar ustun kengligiga bog'langan (cqw), shuning uchun telefonda ham shu ko'rinish saqlanadi
 export function HomeHero({ post }: { post: PostMeta }) {
   return (
     <div className="@container">
-      <article className="relative">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-10 rotate-180 select-none font-display text-[19.5cqw] leading-[0.78] text-white [text-shadow:0_0_5cqw_rgb(23_33_45/0.55)] [writing-mode:vertical-rl]"
-        >
-          {AUTHOR_NAME}
-        </span>
-        <div className="relative ml-[13cqw] aspect-[4/5] overflow-hidden bg-surface sm:aspect-[1/1]">
-          {post.imageUrl && <StoryImage url={post.imageUrl} sizes="(min-width: 1024px) 680px, 90vw" eager />}
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-background from-20% via-background/85 via-50% to-transparent" />
+      <article>
+        <div className="relative aspect-square overflow-hidden bg-surface sm:aspect-[4/3]">
+          {post.imageUrl && <StoryImage url={post.imageUrl} sizes="(min-width: 1024px) 762px, 100vw" eager />}
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-background from-20% via-background/85 via-50% to-transparent" />
         </div>
-        <div className="relative z-20 -mt-[24cqw] ml-[21cqw] flex flex-col gap-3">
+        <div className="relative -mt-[20cqw] flex px-[5cqw] flex-col gap-3">
           <SeriesFlag post={post} />
           <h2 className={`font-display font-normal text-balance text-white ${headlineSize(post.title)}`}>
             <Link href={`/posts/${post.slug}`} className="decoration-[3px] underline-offset-8 hover:underline">{post.title}</Link>

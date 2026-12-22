@@ -32,7 +32,7 @@ export default function Home() {
 
   return (
     <>
-      {/* Blog nomi rasm yonida bezak sifatida yozilgan, ekran o'quvchilar va qidiruv tizimlari uchun h1 kerak */}
+      {/* Sahifada ko'rinadigan umumiy sarlavha yo'q, ekran o'quvchilar va qidiruv tizimlari uchun h1 kerak */}
       <h1 className="sr-only">{SITE_NAME}</h1>
       <HomeFeed posts={posts}>
         <div className="flex flex-col gap-12 lg:gap-16">
