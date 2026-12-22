@@ -1,6 +1,6 @@
 ---
 title: Mehribon mashinalar
-date: '2026-12-23'
+date: '2026-12-24'
 description: Sun’iy intellekt dunyoni qanday qilib yaxshi tomonga o‘zgartirishi mumkin ?
 tags:
   - ai
@@ -11,7 +11,7 @@ tags:
   - psychology
   - Philosophy
 cover: ../images/opengraph-image.webp
-draft: true
+draft: false
 ---
 
 Men qudratli sun’iy intellekt (SI) xavflari haqida ko‘p o‘ylayman va ko‘p gapiraman. O‘zim bosh direktor bo‘lgan Anthropic kompaniyasi bu xavflarni qanday kamaytirish bo‘yicha keng tadqiqot olib boradi. Shu sababli odamlar ba’zan meni SI asosan yomon yoki xavfli bo‘ladi, deb o‘ylaydigan pessimist yoki “oxirzamonchi” (doomer) ekan, degan xulosaga kelishadi. Men umuman bunday deb o‘ylamayman. Aslida xavflarga e’tibor qaratishimning asosiy sabablaridan biri shuki, bizni men tubdan ijobiy deb biladigan kelajakdan ajratib turgan yagona narsa — aynan shu xavflar. Menimcha, ko‘pchilik SI xavflari qanchalik og‘ir bo‘lishi mumkinligini yetarlicha baholamayotgani kabi, uning foydasi qanchalik ulkan, hayotni tubdan o‘zgartiradigan darajada bo‘lishi mumkinligini ham yetarlicha baholamayapti.
