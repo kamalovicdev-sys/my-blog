@@ -7,7 +7,7 @@ export default function Logo() {
         <line x1="12" x2="20" y1="19" y2="19" />
       </svg>
       <span>Kamalovic</span>
-      <span className="text-blue-500">.blog</span>
+      <span className="text-blue-500 in-[body:has(.post-hero)]:text-white">.blog</span>
     </>
   );
 }

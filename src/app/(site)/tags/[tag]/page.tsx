@@ -40,7 +40,7 @@ export default async function TagPage({ params }: Props) {
       <h1 className="mt-5 break-words font-display text-[clamp(52px,10vw,96px)] font-normal leading-[0.9]">#{tag.name}</h1>
       <p className="mt-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-faint">{tag.count} {tag.count === 1 ? "post" : "posts"}</p>
       <div className="mt-4">
-        <Stream posts={getPostsByTag(tag.slug)} controls={false} />
+        <Stream posts={getPostsByTag(tag.slug)} />
       </div>
     </section>
   );

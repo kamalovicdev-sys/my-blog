@@ -1,37 +1,52 @@
 import type { Metadata } from "next";
-import { LongReads, TagCloud, TelegramCard, TopicChips, TopicNav } from "@/components/HomeRails";
-import Stream from "@/components/Stream";
-import { getAllSeries, getAllTags, getAllTopics, getLongReads, getSortedPostsData } from "@/lib/posts";
+import HomeFeed from "@/components/HomeFeed";
+import { HomeHero, TopStories } from "@/components/HomeHero";
+import { SeriesList, TagCloud, TelegramCard, TopicChips } from "@/components/HomeRails";
+import { StorySection } from "@/components/Story";
+import { getAllSeries, getAllTags, getAllTopics, getPostsByTopic, getSortedPostsData, type PostMeta } from "@/lib/posts";
 import { pageAlternates, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: pageAlternates("/") };
 
-// Bosh sahifa (The Verge uslubi): chapda mavzular, o'rtada kunlar bo'yicha lenta, o'ngda uzun maqolalar va Telegram
+const TOP_STORIES = 4;
+const TOPIC_STORIES = 4;
+
+// Bosh sahifa (The Verge uslubi): chapda eng yangi maqola, undan keyingilari va mavzular bo'limlari, o'ngda hamma postlar lentasi
 export default function Home() {
+  const posts = getSortedPostsData();
   const topics = getAllTopics().filter((topic) => topic.count > 0);
+  const series = getAllSeries();
+
+  const hero = posts.find((post) => post.imageUrl) ?? posts[0];
+  const top = posts.filter((post) => post !== hero).slice(0, TOP_STORIES);
+
+  // Tepada ko'rsatilgan maqola pastdagi bo'limda takrorlanmaydi. Mavzuning hamma maqolasi tepada chiqqan bo'lsa,
+  // bo'lim baribir qoladi: keng ekranda mavzu sahifasiga shu yerdan o'tiladi
+  const used = new Set([hero, ...top].map((post) => post?.slug));
+  const pick = (all: PostMeta[]) => {
+    const fresh = all.filter((post) => !used.has(post.slug));
+    const picked = (fresh.length > 0 ? fresh : all).slice(0, TOPIC_STORIES);
+    picked.forEach((post) => used.add(post.slug));
+    return picked;
+  };
 
   return (
     <>
-      {/* Sahifada ko'rinadigan sarlavha yo'q, lekin ekran o'quvchilar va qidiruv tizimlari uchun h1 kerak */}
+      {/* Blog nomi rasm yonida bezak sifatida yozilgan, ekran o'quvchilar va qidiruv tizimlari uchun h1 kerak */}
       <h1 className="sr-only">{SITE_NAME}</h1>
-
-      <div className="mx-auto max-w-[1240px] gap-10 px-4 pb-20 pt-6 sm:px-6 sm:pt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[190px_minmax(0,1fr)_300px]">
-        <aside className="max-xl:hidden">
-          <TopicNav topics={topics} series={getAllSeries()} />
-        </aside>
-
-        <div className="min-w-0">
-          <Stream posts={getSortedPostsData()}>
-            <TopicChips topics={topics} />
-          </Stream>
-        </div>
-
-        <aside aria-label="Long reads and subscribe" className="flex flex-col gap-9 max-lg:mt-12">
-          <LongReads posts={getLongReads(5)} />
+      <HomeFeed posts={posts}>
+        <div className="flex flex-col gap-12 lg:gap-16">
+          {hero && <HomeHero post={hero} />}
+          {top.length > 0 && <TopStories posts={top} />}
+          <TopicChips topics={topics} />
+          {topics.map((topic) => (
+            <StorySection key={topic.slug} title={topic.name} description={topic.description} href={`/topics/${topic.slug}`} posts={pick(getPostsByTopic(topic.slug))} />
+          ))}
+          {series.length > 0 && <SeriesList series={series} />}
           <TelegramCard />
           <TagCloud tags={getAllTags()} />
-        </aside>
-      </div>
+        </div>
+      </HomeFeed>
     </>
   );
 }

@@ -28,7 +28,7 @@ export default function TableOfContents({ items }: { items: TocItem[] }) {
         <li key={item.id} className={item.depth === 3 ? "pl-4" : ""}>
           <a
             href={`#${item.id}`}
-            className={`block leading-snug transition ${item.id === activeId ? "text-accent" : "text-gray-400 hover:text-white"}`}
+            className={`block leading-snug transition ${item.id === activeId ? "text-violet" : "text-muted hover:text-white"}`}
           >
             {item.text}
           </a>

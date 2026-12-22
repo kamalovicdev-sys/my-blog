@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SectionHeading } from "@/components/Story";
 import type { PostMeta, Tag } from "@/lib/posts";
 import { SOCIAL } from "@/lib/site";
 
@@ -13,40 +14,10 @@ function RailHeading({ children, id }: { children: React.ReactNode; id?: string 
   );
 }
 
-function RailLink({ href, name, count }: { href: string; name: string; count: number }) {
-  return (
-    <Link href={href} className="group flex gap-2 text-[17px] leading-snug">
-      <span aria-hidden="true" className="text-violet">/</span>
-      <span className="flex-1 underline-offset-4 group-hover:underline">{name}</span>
-      <span className="text-faint">{count}</span>
-    </Link>
-  );
-}
-
-// Keng ekranda chap ustun: mavzular va seriyalar
-export function TopicNav({ topics, series }: { topics: TopicCount[]; series: SeriesGroup[] }) {
-  return (
-    <nav aria-label="Topics and series" className="flex flex-col gap-7">
-      <div className="flex flex-col gap-3">
-        <RailHeading>Topics</RailHeading>
-        {topics.map((topic) => <RailLink key={topic.slug} href={`/topics/${topic.slug}`} name={topic.name} count={topic.count} />)}
-      </div>
-      {series.length > 0 && (
-        <div className="flex flex-col gap-3">
-          <RailHeading>Series</RailHeading>
-          {/* Seriya birinchi qismidan boshlab o'qiladi */}
-          {series.map((entry) => <RailLink key={entry.slug} href={`/posts/${entry.posts[0].slug}`} name={entry.name} count={entry.posts.length} />)}
-        </div>
-      )}
-    </nav>
-  );
-}
-
-// Tor ekranda mavzular lentaning tepasida, yonga suriladigan qator bo'lib turadi.
-// /#topics havolasi shu yerga olib keladi; keng ekranda mavzular chap ustunda, sahifa tepasida ko'rinib turadi
+// Tor ekranda mavzular yonga suriladigan qator bo'lib turadi. Keng ekranda har bir mavzuning o'z bo'limi ko'rinib turadi
 export function TopicChips({ topics }: { topics: TopicCount[] }) {
   return (
-    <nav id="topics" aria-label="Topics" className="-mx-4 mt-4 flex scroll-mt-6 gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:-mx-6 sm:px-6 xl:hidden">
+    <nav aria-label="Topics" className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:hidden">
       {topics.map((topic) => (
         <Link
           key={topic.slug}
@@ -62,14 +33,33 @@ export function TopicChips({ topics }: { topics: TopicCount[] }) {
   );
 }
 
-// O'qish vaqti eng uzun postlar. Telefonda faqat birinchi uchtasi
+// Seriya birinchi qismidan boshlab o'qiladi
+export function SeriesList({ series }: { series: SeriesGroup[] }) {
+  return (
+    <section>
+      <SectionHeading title="Series" description="Big subjects in several parts." />
+      <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
+        {series.map(({ slug, name, posts }) => (
+          <li key={slug} className="border-b border-line">
+            <Link href={`/posts/${posts[0].slug}`} className="group flex items-baseline gap-3 py-4">
+              <span className="flex-1 font-headline text-lg font-extrabold leading-tight decoration-2 underline-offset-4 group-hover:underline">{name}</span>
+              <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.1em] text-violet">{posts.length} {posts.length === 1 ? "part" : "parts"}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// O'qish vaqti eng uzun postlar: mundarijasi yo'q maqolaning yonida
 export function LongReads({ posts }: { posts: PostMeta[] }) {
   return (
     <section aria-labelledby="long-reads-title" className="border-t-4 border-violet pt-3">
       <h2 id="long-reads-title" className="font-headline text-[22px] font-extrabold">Long reads</h2>
       <ol>
         {posts.map((post, index) => (
-          <li key={post.slug} className={`border-b border-line last:border-0 ${index >= 3 ? "max-lg:hidden" : ""}`}>
+          <li key={post.slug} className="border-b border-line last:border-0">
             <Link href={`/posts/${post.slug}`} className="group flex gap-4 py-4">
               <span aria-hidden="true" className="w-[30px] shrink-0 font-display text-[44px] leading-[0.9] text-violet">{index + 1}</span>
               <span className="flex min-w-0 flex-col gap-1.5">
@@ -87,7 +77,7 @@ export function LongReads({ posts }: { posts: PostMeta[] }) {
 export function TelegramCard() {
   const handle = SOCIAL.telegramChannel.replace(/^https?:\/\/t\.me\//, "");
   return (
-    <section aria-labelledby="telegram-title" className="flex flex-col gap-3 bg-violet-deep p-6 max-lg:-mx-4 max-lg:px-4 sm:max-lg:-mx-6 sm:max-lg:px-6">
+    <section aria-labelledby="telegram-title" className="flex flex-col gap-3 bg-violet-deep p-6 max-sm:-mx-4 max-sm:px-4">
       <h2 id="telegram-title" className="font-display text-[34px] font-normal leading-none text-white">Get every new post in Telegram</h2>
       <p className="font-serif text-base leading-normal text-[#e6dfff]">Get new posts in the Telegram channel.</p>
       <a
@@ -104,7 +94,7 @@ export function TelegramCard() {
 
 export function TagCloud({ tags }: { tags: Tag[] }) {
   return (
-    <section aria-labelledby="tags-title" className="flex flex-col gap-3 max-lg:hidden">
+    <section aria-labelledby="tags-title" className="flex flex-col gap-3">
       <RailHeading id="tags-title">Tags</RailHeading>
       <p className="flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs">
         {tags.map((tag) => (

@@ -9,7 +9,7 @@ import rehypeStringify from 'rehype-stringify';
 import { toString } from 'mdast-util-to-string';
 import { SKIP, visit } from 'unist-util-visit';
 import type { Heading, Paragraph, Root } from 'mdast';
-import type { Root as HtmlRoot } from 'hast';
+import type { Element, Root as HtmlRoot } from 'hast';
 import { remarkPlainDollars } from './dollar-sign';
 import { resolveImageUrl } from './images';
 import { slugify } from './slug';
@@ -21,6 +21,11 @@ export type TocItem = { id: string; text: string; depth: number };
 
 function parseMarkdown(markdown: string) {
   return remark().use(remarkGfm).use(remarkMath).use(remarkPlainDollars).parse(markdown);
+}
+
+// Tavsif maydoni oddiy matn, lekin unga Markdown qo'yib yuborilsa "**" belgilari saytda ko'rinib qoladi
+export function stripMarkdown(markdown: string) {
+  return toString(parseMarkdown(markdown)).trim();
 }
 
 // Matndagi oddiy paragraflardan (sarlavha, rasm va HTML teglarsiz) qisqa tavsif yasash
@@ -91,6 +96,41 @@ function remarkLocalImages() {
   };
 }
 
+// Maqola rasm bilan boshlansa (undan oldin faqat iqtibos bo'lishi mumkin), o'sha rasmning manzili
+function findLeadImage(tree: Root) {
+  const index = tree.children.findIndex((node) => node.type !== 'blockquote');
+  const node = tree.children[index];
+  if (node?.type !== 'paragraph' || node.children.length !== 1 || node.children[0].type !== 'image') return null;
+  return { index, url: resolveImageUrl(node.children[0].url) };
+}
+
+export function getLeadImage(markdown: string) {
+  return findLeadImage(parseMarkdown(markdown))?.url ?? null;
+}
+
+// Sahifa tepasida katta ko'rsatilgan rasm matnning boshida takrorlanmaydi
+function remarkDropLeadImage(heroImage: string | null) {
+  return (tree: Root) => {
+    const lead = findLeadImage(tree);
+    if (lead && lead.url === heroImage) tree.children.splice(lead.index, 1);
+  };
+}
+
+// Bundan qisqa paragrafda uch qatorli bosh harf matndan osilib qoladi
+const DROP_CAP_MIN_LENGTH = 180;
+
+// Maqola uzunroq paragraf bilan boshlansa, uning birinchi harfi katta yoziladi (globals.css'dagi .drop-cap)
+function rehypeDropCap() {
+  return (tree: HtmlRoot) => {
+    const first = tree.children.find((node) => node.type === 'element');
+    if (first?.tagName === 'p' && hastText(first).length >= DROP_CAP_MIN_LENGTH) first.properties.className = ['drop-cap'];
+  };
+}
+
+function hastText(node: Element): string {
+  return node.children.map((child) => (child.type === 'element' ? hastText(child) : child.type === 'text' ? child.value : '')).join('');
+}
+
 // Har bir kod blokini nusxalash tugmasi bilan o'raydi. Bosish CodeCopyButtons komponentida ishlanadi
 function rehypeCodeCopy() {
   return (tree: HtmlRoot) => {
@@ -115,17 +155,20 @@ function rehypeCodeCopy() {
   };
 }
 
-export async function renderMarkdown(markdown: string) {
+// heroImage: sahifa tepasida ko'rsatiladigan rasm (admin paneldagi ko'rinishda u yo'q)
+export async function renderMarkdown(markdown: string, heroImage: string | null = null) {
   const toc: TocItem[] = [];
   const file = await remark()
     .use(remarkGfm)
     .use(remarkMath)
     .use(remarkPlainDollars)
+    .use(remarkDropLeadImage, heroImage)
     .use(remarkShiftHeadings)
     .use(remarkHeadingIds, toc)
     .use(remarkLocalImages)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
+    .use(rehypeDropCap)
     .use(rehypeKatex)
     .use(rehypeHighlight)
     .use(rehypeCodeCopy)

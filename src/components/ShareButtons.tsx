@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 const subscribeNoop = () => () => {};
 
 const buttonClass =
-  "px-4 py-2 rounded-lg border border-gray-600 text-sm font-semibold text-gray-200 hover:border-white hover:text-white transition";
+  "h-10 rounded-full border border-line-strong px-4 text-sm font-semibold leading-[2.4rem] text-prose transition hover:border-violet hover:text-white";
 
 export default function ShareButtons({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState(false);
@@ -26,8 +26,8 @@ export default function ShareButtons({ url, title }: { url: string; title: strin
   };
 
   return (
-    <div className="mt-12 pt-8 border-t border-gray-700/50">
-      <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-4">Share this post</h3>
+    <div className="mt-12 pt-8 border-t border-line-strong">
+      <h3 className="mb-4 font-headline text-lg font-extrabold">Share this post</h3>
       <div className="flex flex-wrap gap-2">
         {canShare && (
           <button onClick={() => navigator.share({ title, url })} className={buttonClass}>

@@ -65,6 +65,17 @@
   scroll-margin-top: 1.5rem;
 }
 
+/* Maqolaning birinchi harfi uch qator balandlikda (lib/markdown.ts'dagi rehypeDropCap) */
+.prose .drop-cap::first-letter {
+  float: left;
+  padding: 0.06em 0.1em 0 0;
+  font-family: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  font-size: 4.9em;
+  font-weight: 400;
+  line-height: 0.84;
+  color: #fff;
+}
+
 /* Kod blokining foni va padding'i prose'dan, highlight.js'dan faqat ranglar olinadi */
 .prose pre code.hljs {
   padding: 0;

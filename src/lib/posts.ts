@@ -3,7 +3,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { today } from './date';
 import { findFirstImage, resolveImageUrl } from './images';
-import { getExcerpt, getReadingTime, renderMarkdown } from './markdown';
+import { getExcerpt, getLeadImage, getReadingTime, renderMarkdown, stripMarkdown } from './markdown';
 import { slugify } from './slug';
 import { TOPICS, topicHasTag } from './topics';
 
@@ -31,7 +31,8 @@ export type PostMeta = {
   readingTime: number;
 };
 
-type Post = { meta: PostMeta; content: string };
+// hasCover: rasm "cover" maydonida berilgan, matndan olinmagan
+type Post = { meta: PostMeta; content: string; hasCover: boolean };
 
 // Obsidian teglarni ro'yxat qilib yozadi, qo'lda esa "linux, ubuntu" deb ham yozish mumkin
 export function parseTags(value: unknown): Tag[] {
@@ -71,7 +72,7 @@ export function parsePost(fileName: string, fileContents: string): Post | null {
       // Obsidian shablonida bo'sh qolgan maydonlar uchun fayl nomi va matndan olingan tavsif ishlatiladi
       title: String(data.title || name).trim(),
       date,
-      description: String(data.description || getExcerpt(content)),
+      description: data.description ? stripMarkdown(String(data.description)) : getExcerpt(content),
       tags: parseTags(data.tags),
       imageUrl: cover ? resolveImageUrl(String(cover)) : null,
       draft,
@@ -81,6 +82,7 @@ export function parsePost(fileName: string, fileContents: string): Post | null {
       readingTime: getReadingTime(content),
     },
     content,
+    hasCover: Boolean(data.cover),
   };
 }
 
@@ -147,8 +149,15 @@ export async function getPostData(slug: string) {
   const post = findPost(slug);
   if (!post) return null;
 
-  const { html, toc } = await renderMarkdown(post.content);
-  return { ...post.meta, contentHtml: html, toc };
+  const { imageUrl, description } = post.meta;
+  // Matn rasm bilan boshlansa, tepaga o'sha rasm chiqadi: cover ko'pincha ayni shu suratning boshqa fayli.
+  // Matn o'rtasidagi rasm tepaga chiqarilmaydi: u o'z joyida yana takrorlanib qolar edi
+  const heroImage = getLeadImage(post.content) ?? (post.hasCover ? imageUrl : null);
+  // Tavsif matnning boshini takrorlasa, sarlavha ostida ko'rsatilmaydi
+  const deck = getExcerpt(post.content).startsWith(description.slice(0, 50)) ? null : description;
+
+  const { html, toc } = await renderMarkdown(post.content, heroImage);
+  return { ...post.meta, contentHtml: html, toc, heroImage, deck };
 }
 
 // Har bir teg va undagi postlar soni, ko'p ishlatilgani oldin
@@ -217,7 +226,7 @@ export function getSeriesPosts(slug: string) {
   return getAllSeries().find((entry) => entry.slug === slug)?.posts ?? [];
 }
 
-// O'qish vaqti eng uzun postlar: bosh sahifadagi "Long reads"
+// O'qish vaqti eng uzun postlar: mundarijasi yo'q maqola yonidagi "Long reads"
 export function getLongReads(limit = 5) {
   return [...getSortedPostsData()].sort((a, b) => b.readingTime - a.readingTime).slice(0, limit);
 }

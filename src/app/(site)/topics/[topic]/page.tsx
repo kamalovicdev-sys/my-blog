@@ -41,7 +41,7 @@ export default async function TopicPage({ params }: Props) {
         <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-faint">· {posts.length} {posts.length === 1 ? "post" : "posts"}</span>
       </p>
       <div className="mt-4">
-        <Stream posts={posts} controls={false} />
+        <Stream posts={posts} />
       </div>
     </section>
   );

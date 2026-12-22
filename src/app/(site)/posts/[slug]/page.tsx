@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllPostSlugs, getPostData, getPostMeta, getRelatedPosts, getSeriesPosts } from "@/lib/posts";
+import { getAllPostSlugs, getLongReads, getPostData, getPostMeta, getRelatedPosts, getSeriesPosts } from "@/lib/posts";
 import { pageAlternates, SITE_NAME, SITE_URL } from "@/lib/site";
 import CodeCopyButtons from "@/components/CodeCopyButtons";
 import Comments from "@/components/Comments";
+import { LongReads } from "@/components/HomeRails";
 import PostBody from "@/components/PostBody";
-import PostCard, { PostInfo } from "@/components/PostCard";
+import PostHero from "@/components/PostHero";
 import ReadingProgress from "@/components/ReadingProgress";
 import SeriesBox from "@/components/SeriesBox";
 import ShareButtons from "@/components/ShareButtons";
+import { StorySection } from "@/components/Story";
 import TableOfContents from "@/components/TableOfContents";
-import TagLink from "@/components/TagLink";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -62,53 +63,46 @@ export default async function Post({ params }: Props) {
   const showToc = postData.toc.length >= 3;
 
   return (
-    <div className="container mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+    <>
       <ReadingProgress />
       <CodeCopyButtons />
-      <article className="relative max-w-2xl mx-auto">
-        <header className="mb-8 sm:mb-10">
-          <PostInfo {...postData} />
-          <h1 className="font-headline text-3xl md:text-4xl font-extrabold leading-tight text-balance mt-2 text-white">{postData.title}</h1>
-        </header>
+      <article>
+        <PostHero post={postData} deck={postData.deck} imageUrl={postData.heroImage} />
 
-        {postData.series && seriesPosts.length > 1 && <SeriesBox series={postData.series} posts={seriesPosts} currentSlug={slug} />}
+        <div className="mx-auto grid max-w-[1148px] px-4 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-x-16 xl:pl-[124px] xl:gap-x-20">
+          <div className="mx-auto w-full min-w-0 max-w-[640px]">
+            {postData.series && seriesPosts.length > 1 && <SeriesBox series={postData.series} posts={seriesPosts} currentSlug={slug} />}
+            {showToc && (
+              <details className="mb-8 border-y border-line-strong py-3 lg:hidden">
+                <summary className="cursor-pointer font-headline font-bold">Contents</summary>
+                <div className="mt-3">
+                  <TableOfContents items={postData.toc} />
+                </div>
+              </details>
+            )}
+            <PostBody html={postData.contentHtml} />
+            <ShareButtons url={`${SITE_URL}/posts/${slug}`} title={postData.title} />
+            <Comments />
+          </div>
 
-        {showToc && (
-          <>
-            <details className="xl:hidden mb-8 rounded-lg border border-gray-700/50 bg-surface px-4 py-3">
-              <summary className="cursor-pointer text-sm font-semibold text-gray-300">Contents</summary>
-              <div className="mt-3">
-                <TableOfContents items={postData.toc} />
-              </div>
-            </details>
-            <aside className="hidden xl:block absolute top-0 left-full ml-12 w-56 h-full">
-              <nav className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto">
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Contents</p>
+          <aside className="max-lg:hidden">
+            {showToc ? (
+              <nav aria-label="Contents" className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto border-t-[3px] border-violet pt-2.5">
+                <p className="mb-4 font-headline text-xl font-extrabold">Contents</p>
                 <TableOfContents items={postData.toc} />
               </nav>
-            </aside>
-          </>
-        )}
-
-        <PostBody html={postData.contentHtml} />
-
-        {postData.tags.length > 0 && (
-          <div className="mt-10 flex flex-wrap gap-2">
-            {postData.tags.map((tag) => <TagLink key={tag.slug} tag={tag} />)}
-          </div>
-        )}
-        <ShareButtons url={`${SITE_URL}/posts/${slug}`} title={postData.title} />
-        <Comments />
+            ) : (
+              <LongReads posts={getLongReads(6).filter((post) => post.slug !== slug).slice(0, 5)} />
+            )}
+          </aside>
+        </div>
       </article>
 
       {relatedPosts.length > 0 && (
-        <section className="max-w-2xl mx-auto mt-16">
-          <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-6">Read next</h2>
-          <div className="space-y-6 sm:space-y-8">
-            {relatedPosts.map((post) => <PostCard key={post.slug} post={post} />)}
-          </div>
-        </section>
+        <div className="mx-auto max-w-[1148px] px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
+          <StorySection title="Read next" posts={relatedPosts} />
+        </div>
       )}
-    </div>
+    </>
   );
 }

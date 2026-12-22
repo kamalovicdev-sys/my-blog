@@ -30,7 +30,7 @@ export default function SubscribeModal() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="flex h-9 items-center rounded bg-violet-deep px-3 font-mono text-xs font-bold uppercase tracking-[0.08em] text-white transition hover:bg-[#6a1fff] sm:h-10"
+        className="flex h-9 items-center rounded bg-violet-deep px-3 font-mono text-xs font-bold uppercase tracking-[0.08em] text-white transition hover:bg-[#6a1fff] sm:h-10 in-[body:has(.post-hero)]:bg-white in-[body:has(.post-hero)]:text-[#2a0a8f] in-[body:has(.post-hero)]:hover:bg-[#ece8ff]"
       >
         Subscribe
       </button>

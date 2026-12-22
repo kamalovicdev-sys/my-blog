@@ -7,7 +7,7 @@ import SubscribeModal from "@/components/SubscribeModal";
 export default function SiteHeader() {
   return (
     <header className="mx-auto max-w-[1240px] px-4 pt-3 sm:px-6 sm:pt-4">
-      <nav aria-label="Main" className="flex items-center gap-x-4 border-b border-line-strong pb-3 text-lg">
+      <nav aria-label="Main" className="flex items-center gap-x-4 border-b border-line-strong pb-3 in-[body:has(.post-hero)]:border-white/40 text-lg">
         <Link
           href="/"
           className="flex items-center gap-1.5 font-headline text-lg font-extrabold max-[359px]:text-base sm:text-xl"

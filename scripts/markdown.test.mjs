@@ -8,7 +8,7 @@ const lib = new URL('../src/lib/', import.meta.url).href;
 registerHooks({
   resolve: (specifier, context, next) => next(specifier.startsWith('./') && context.parentURL?.startsWith(lib) ? `${specifier}.ts` : specifier, context),
 });
-const { getExcerpt, renderMarkdown } = await import('../src/lib/markdown.ts');
+const { getExcerpt, getLeadImage, renderMarkdown, stripMarkdown } = await import('../src/lib/markdown.ts');
 
 const prices = [
   'mos ravishda $4/ $20 va $2/$10. Shunga',
@@ -40,3 +40,23 @@ test('narx va formula bir qatorda', async () => {
   assert.match(html, /^<p>narxi \$5\/\$10, formula <span class="katex/);
 });
 test('kod ichidagi $ o\'zgarmaydi', async () => assert.equal((await renderMarkdown('`$HOME` va `$PATH`')).html, '<p><code>$HOME</code> va <code>$PATH</code></p>'));
+
+const long = 'Uzun paragraf. '.repeat(20).trim();
+test('tepaga chiqqan rasm matn boshida takrorlanmaydi', async () => {
+  const markdown = `> Manba\n\n![a](../images/a.webp)\n\n${long}\n\n![b](../images/b.webp)`;
+  assert.equal(getLeadImage(markdown), '/images/a.webp');
+  const { html } = await renderMarkdown(markdown, '/images/a.webp');
+  assert.doesNotMatch(html, /a\.webp/);
+  assert.match(html, /b\.webp/);
+  assert.match((await renderMarkdown(markdown, '/images/boshqa.webp')).html, /a\.webp/);
+  assert.match((await renderMarkdown(markdown)).html, /a\.webp/);
+});
+test('matn o‘rtasidagi rasm tepaga chiqmaydi', () => {
+  assert.equal(getLeadImage(`${long}\n\n![a](a.webp)`), null);
+  assert.equal(getLeadImage('![a](a.webp) va matn'), null);
+});
+test('bosh harf faqat uzun birinchi paragrafda', async () => {
+  assert.match((await renderMarkdown(long)).html, /^<p class="drop-cap">/);
+  for (const text of ['Qisqa.', `## Sarlavha\n\n${long}`]) assert.doesNotMatch((await renderMarkdown(text)).html, /drop-cap/);
+});
+test('tavsifdagi Markdown belgilari', () => assert.equal(stripMarkdown('*Narx* **0 va 1**: $5 va 10%'), 'Narx 0 va 1: $5 va 10%'));
