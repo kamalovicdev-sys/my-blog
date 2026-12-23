@@ -92,6 +92,12 @@
   margin: 0;
 }
 
+/* Uzun kod qatorlari scroll chiqarmasdan keyingi qatorga o'tadi */
+.prose pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .copy-code {
   position: absolute;
   top: 0.5rem;
