@@ -1,7 +1,11 @@
 ---
 title: CPUdagi “U” — bu siz
-date: '2026-12-23'
-draft: true
+date: '2026-12-30'
+tags:
+  - algorithm
+  - Critical Thinking
+  - Tech
+draft: false
 ---
 
 <a id="bob-0"></a>
