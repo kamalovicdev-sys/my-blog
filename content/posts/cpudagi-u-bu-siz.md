@@ -1,6 +1,6 @@
 ---
 title: CPUdagi “U” — bu siz
-date: '2026-12-30'
+date: '2026-12-24'
 tags:
   - algorithm
   - Critical Thinking
